@@ -1,0 +1,13 @@
+[Unit]
+Description=Mistral Developer Task Worker
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/mistral-developer
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/mistral-developer/.venv/bin/python -m mistral_dev.worker
+Restart=always
+
+[Install]
+WantedBy=default.target
